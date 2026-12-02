@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recetas de la abuela</title>
+<meta name="theme-color" content="#faf6ef">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<style>
+  :root{
+    --fondo:#faf6ef; --papel:#fffdf8; --tinta:#2b2520; --suave:#75695d; --linea:#e7dccb;
+    --acento:#a8492a; --acento-claro:#f3e1d6; --fs:19px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+       font:400 var(--fs)/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .envoltorio{max-width:720px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+  /* ---------- portada / lista ---------- */
+  header.portada{padding:28px 0 8px;text-align:center}
+  header.portada h1{margin:0;font:400 2.1em/1.15 Georgia,serif;letter-spacing:-.01em}
+  header.portada p{margin:6px 0 0;color:var(--suave);font-size:.85em}
+  .barra{position:sticky;top:0;z-index:5;background:var(--fondo);padding:12px 0 10px;border-bottom:1px solid var(--linea)}
+  .buscar{position:relative}
+  .buscar input{width:100%;font:inherit;font-size:1em;padding:12px 44px 12px 44px;border:1.5px solid var(--linea);
+       border-radius:14px;background:var(--papel);color:var(--tinta);outline:none;-webkit-appearance:none}
+  .buscar input:focus{border-color:var(--acento)}
+  .buscar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--suave)}
+  .buscar .borrar{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;
+       width:36px;height:36px;border-radius:50%;color:var(--suave);font-size:1.3em;line-height:1;display:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1.5px solid var(--linea);background:var(--papel);border-radius:999px;padding:6px 14px;
+       font-size:.82em;white-space:nowrap}
+  .chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
+  .resumen{display:flex;justify-content:space-between;align-items:center;color:var(--suave);font-size:.8em;padding:12px 2px 0}
+  .azar{border:0;background:none;color:var(--acento);font-size:1em;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+  .letra{font:400 1.25em Georgia,serif;color:var(--acento);margin:22px 2px 4px}
+  ul.lista{list-style:none;margin:0;padding:0}
+  ul.lista li a{display:block;padding:12px 2px;border-bottom:1px solid var(--linea);color:inherit;text-decoration:none}
+  ul.lista li a:active{background:var(--acento-claro)}
+  .lt{font-size:1em;line-height:1.35}
+  .lo{display:block;font-size:.72em;color:var(--suave);margin-top:2px}
+  .lo .estrella{color:var(--acento)}
+  .vacio{text-align:center;color:var(--suave);padding:40px 10px}
+  .leyenda{margin:36px 0 0;padding:14px 16px;border-radius:12px;background:var(--papel);border:1px solid var(--linea);
+       color:var(--suave);font-size:.78em}
+  .leyenda b{color:var(--tinta)}
+
+  /* ---------- receta ---------- */
+  .cab{position:sticky;top:0;z-index:5;background:var(--fondo);display:flex;align-items:center;gap:4px;
+       padding:8px 0;border-bottom:1px solid var(--linea)}
+  .cab .volver{border:0;background:none;padding:8px 10px 8px 0;font-size:.95em;color:var(--acento);display:flex;align-items:center;gap:4px}
+  .cab .esp{flex:1}
+  .icono{border:0;background:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--tinta)}
+  .icono svg{width:23px;height:23px}
+  .icono[aria-pressed="true"]{color:var(--acento)}
+  .icono[aria-pressed="true"] .relleno{fill:currentColor}
+  article h1{font:400 1.75em/1.2 Georgia,serif;margin:22px 0 6px}
+  .meta{color:var(--suave);font-size:.8em;margin-bottom:18px}
+  .cuerpo p{margin:0 0 .9em}
+  .cuerpo ul,.cuerpo ol{margin:0 0 1em;padding-left:1.3em}
+  .cuerpo li{margin:.2em 0}
+  .cuerpo li::marker{color:var(--acento)}
+  .cuerpo .nota{color:var(--suave);font-size:.88em}
+  .cuerpo table{border-collapse:collapse;margin:0 0 1em;font-size:.92em;width:100%}
+  .cuerpo td{border:1px solid var(--linea);padding:6px 8px;vertical-align:top}
+  .cuerpo .ed{color:var(--suave)}
+  .cuerpo h3{font:400 1.15em Georgia,serif;margin:1.2em 0 .4em}
+  .original{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea)}
+  .original h2{font:400 1.15em Georgia,serif;margin:0 0 4px}
+  .original p{color:var(--suave);font-size:.78em;margin:0 0 12px}
+  .original a{display:block;margin-bottom:12px;border-radius:10px;overflow:hidden;border:1px solid var(--linea);background:var(--linea)}
+  .original img{display:block;width:100%;height:auto}
+  .pie{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .boton{border:1.5px solid var(--linea);background:var(--papel);border-radius:12px;padding:10px 14px;font-size:.85em}
+  .aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);
+       background:var(--tinta);color:var(--fondo);padding:10px 18px;border-radius:999px;font-size:.85em;
+       opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;white-space:nowrap}
+  .aviso.ver{opacity:1}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="envoltorio">
+  <!-- ===== LISTA ===== -->
+  <main id="vista-lista">
+    <header class="portada">
+      <h1>Recetas de la abuela</h1>
+      <p id="total"></p>
+    </header>
+    <div class="barra">
+      <div class="buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar receta o ingrediente…" autocomplete="off" enterkeyhint="search" aria-label="Buscar">
+        <button class="borrar" id="borrar" aria-label="Borrar búsqueda">×</button>
+      </div>
+      <div class="chips" id="chips-tipo" role="group" aria-label="Tipo"></div>
+      <div class="chips" id="chips-origen" role="group" aria-label="Origen"></div>
+    </div>
+    <div class="resumen"><span id="cuenta"></span><button class="azar" id="azar">¿Qué cocino hoy?</button></div>
+    <div id="lista"></div>
+    <div class="leyenda">
+      <b>Cómo leer las recetas.</b> Están copiadas de los cuadernos y recortes de la abuela.
+      Lo que va entre corchetes <b>[ ]</b> lo hemos añadido para que se entienda;
+      <b>[?]</b> es una palabra que no estaba clara. Al final de cada receta puedes ver la
+      <b>hoja original</b> (tócala para ampliarla).<br><br>
+      Toca la <b>estrella</b> para guardar tus recetas favoritas en este móvil.
+      Para tenerla como una app: menú del navegador → <b>«Añadir a pantalla de inicio»</b>.
+    </div>
+  </main>
+
+  <!-- ===== RECETA ===== -->
+  <div id="vista-receta" hidden>
+    <div class="cab">
+      <button class="volver" id="volver">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Recetas
+      </button>
+      <span class="esp"></span>
+      <button class="icono" id="b-texto" aria-label="Tamaño de letra">
+        <svg viewBox="0 0 24 24" fill="currentColor"><text x="1" y="19" font-size="13" font-family="Georgia,serif">A</text><text x="10" y="19" font-size="19" font-family="Georgia,serif">A</text></svg>
+      </button>
+      <button class="icono" id="b-compartir" aria-label="Compartir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+      <button class="icono" id="b-fav" aria-label="Guardar en favoritas" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="relleno" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
+      </button>
+    </div>
+    <article>
+      <h1 id="r-titulo"></h1>
+      <div class="meta" id="r-meta"></div>
+      <div class="cuerpo" id="r-cuerpo"></div>
+      <div class="pie">
+        <button class="boton" id="b-pantalla" hidden>Mantener pantalla encendida</button>
+      </div>
+      <section class="original">
+        <h2>Hoja original</h2>
+        <p>Toca la foto para verla en grande y ampliarla con dos dedos.</p>
+        <div id="r-fotos"></div>
+      </section>
+    </article>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+
+<script src="datos.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const col = new Intl.Collator('es', {sensitivity: 'base', numeric: true});
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+
+  const porId = Object.fromEntries(RECETAS.map(r => [r.id, r]));
+  RECETAS.forEach(r => { r._t = norm(r.t); r._x = norm(r.x); });
+  RECETAS.sort((a, b) => col.compare(a.t, b.t));
+
+  let favs = new Set(leer('favs', []));
+  let filtroTipo = 'todas', filtroOrigen = 'todos';
+  let tamanos = [17, 19, 22, 25], iTam = leer('tam', 1);
+  const aplicarTam = () => document.documentElement.style.setProperty('--fs', tamanos[iTam] + 'px');
+  aplicarTam();
+
+  $('total').textContent = `${RECETAS.length} recetas de sus cuadernos, hojas y recortes`;
+
+  // ---------- filtros ----------
+  const TIPOS = [['todas', 'Todas'], ['saladas', 'Saladas'], ['dulces', 'Dulces'], ['favs', '★ Favoritas']];
+  const ORIGENES = [['todos', 'Todos los cuadernos'], ...Object.entries(ORIGEN)];
+  function chips(cont, opciones, actual, alElegir) {
+    cont.innerHTML = '';
+    opciones.forEach(([v, txt]) => {
+      const b = document.createElement('button');
+      b.className = 'chip'; b.textContent = txt; b.setAttribute('aria-pressed', v === actual());
+      b.onclick = () => { alElegir(v); [...cont.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pintarLista(); };
+      cont.appendChild(b);
+    });
+  }
+  chips($('chips-tipo'), TIPOS, () => filtroTipo, v => filtroTipo = v);
+  chips($('chips-origen'), ORIGENES, () => filtroOrigen, v => filtroOrigen = v);
+
+  // ---------- lista ----------
+  function filtrar() {
+    const palabras = norm($('q').value.trim()).split(/\s+/).filter(Boolean);
+    const enTitulo = [], enTexto = [];
+    for (const r of RECETAS) {
+      if (filtroTipo === 'dulces' && !r.d) continue;
+      if (filtroTipo === 'saladas' && r.d) continue;
+      if (filtroTipo === 'favs' && !favs.has(r.id)) continue;
+      if (filtroOrigen !== 'todos' && r.o !== filtroOrigen) continue;
+      if (!palabras.length) { enTitulo.push(r); continue; }
+      if (palabras.every(p => r._t.includes(p))) enTitulo.push(r);
+      else if (palabras.every(p => r._t.includes(p) || r._x.includes(p))) enTexto.push(r);
+    }
+    return {enTitulo, enTexto, buscando: palabras.length > 0};
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const item = r => `<li><a href="#/receta/${r.id}"><span class="lt">${esc(r.t)}</span>
+      <span class="lo">${favs.has(r.id) ? '<span class="estrella">★</span> ' : ''}${ORIGEN[r.o]}${r.d ? ' · dulce' : ''}</span></a></li>`;
+
+  function pintarLista() {
+    const {enTitulo, enTexto, buscando} = filtrar();
+    const n = enTitulo.length + enTexto.length;
+    $('cuenta').textContent = n === 1 ? '1 receta' : `${n} recetas`;
+    $('borrar').style.display = $('q').value ? 'block' : 'none';
+    let h = '';
+    if (!n) {
+      h = `<p class="vacio">${filtroTipo === 'favs' && !buscando
+        ? 'Aún no tienes favoritas. Abre una receta y toca la estrella ☆ para guardarla aquí.'
+        : 'No hay ninguna receta con eso. Prueba con otra palabra.'}</p>`;
+    } else if (buscando) {
+      if (enTitulo.length) h += `<div class="letra">En el nombre</div><ul class="lista">${enTitulo.map(item).join('')}</ul>`;
+      if (enTexto.length) h += `<div class="letra">En los ingredientes o la preparación</div><ul class="lista">${enTexto.map(item).join('')}</ul>`;
+    } else {
+      let letra = '';
+      h = '';
+      for (const r of enTitulo) {
+        const l = norm(r.t[0]).toUpperCase().replace(/[^A-Z]/, '#');
+        if (l !== letra) { if (letra) h += '</ul>'; letra = l; h += `<div class="letra">${l}</div><ul class="lista">`; }
+        h += item(r);
+      }
+      h += '</ul>';
+    }
+    $('lista').innerHTML = h;
+  }
+  let tBusca;
+  $('q').addEventListener('input', () => { clearTimeout(tBusca); tBusca = setTimeout(pintarLista, 120); });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('borrar').onclick = () => { $('q').value = ''; pintarLista(); $('q').focus(); };
+  $('azar').onclick = () => {
+    const {enTitulo, enTexto} = filtrar(); const l = enTitulo.concat(enTexto).length ? enTitulo.concat(enTexto) : RECETAS;
+    location.hash = '#/receta/' + l[Math.floor(Math.random() * l.length)].id;
+  };
+
+  // ---------- receta ----------
+  let actual = null, scrollLista = 0, wake = null;
+  function abrir(r) {
+    actual = r;
+    document.title = r.t + ' · Recetas de la abuela';
+    $('r-titulo').textContent = r.t;
+    $('r-meta').textContent = ORIGEN[r.o] + (r.d ? ' · dulce' : '');
+    // los corchetes añadidos se ven en gris
+    $('r-cuerpo').innerHTML = r.h.replace(/\[([^\]<]{1,40})\]/g, '<span class="ed">[$1]</span>');
+    $('r-fotos').innerHTML = r.f.map((f, i) =>
+      `<a href="${f}" target="_blank" rel="noopener"><img src="${f}" loading="lazy" alt="Hoja original ${i + 1} de ${r.f.length}"></a>`).join('');
+    $('b-fav').setAttribute('aria-pressed', favs.has(r.id));
+    $('vista-lista').hidden = true; $('vista-receta').hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function verLista() {
+    soltarPantalla();
+    document.title = 'Recetas de la abuela';
+    $('vista-receta').hidden = true; $('vista-lista').hidden = false;
+    pintarLista();
+    window.scrollTo(0, scrollLista);
+  }
+  function ruta() {
+    const m = location.hash.match(/^#\/receta\/(.+)$/);
+    const r = m && porId[decodeURIComponent(m[1])];
+    if (r) { if ($('vista-receta').hidden) scrollLista = window.scrollY; abrir(r); } else verLista();
+  }
+  window.addEventListener('hashchange', ruta);
+
+  let desdeLista = false;
+  document.addEventListener('click', e => { if (e.target.closest('#lista a, #azar')) desdeLista = true; });
+  $('volver').onclick = () => { if (desdeLista && history.length > 1) history.back(); else location.hash = ''; desdeLista = false; };
+
+  $('b-fav').onclick = () => {
+    const on = !favs.has(actual.id);
+    on ? favs.add(actual.id) : favs.delete(actual.id);
+    guardar('favs', [...favs]);
+    $('b-fav').setAttribute('aria-pressed', on);
+    aviso(on ? 'Guardada en favoritas ★' : 'Quitada de favoritas');
+  };
+  $('b-texto').onclick = () => {
+    iTam = (iTam + 1) % tamanos.length; guardar('tam', iTam); aplicarTam();
+    aviso(['Letra pequeña', 'Letra normal', 'Letra grande', 'Letra muy grande'][iTam]);
+  };
+  $('b-compartir').onclick = async () => {
+    const url = location.href.split('#')[0] + '#/receta/' + actual.id;
+    if (navigator.share) { try { await navigator.share({title: actual.t, text: actual.t + ' (receta de la abuela)', url}); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(url); aviso('Enlace copiado'); } catch (e) { prompt('Copia el enlace:', url); }
+  };
+
+  // mantener la pantalla encendida mientras se cocina
+  if ('wakeLock' in navigator) $('b-pantalla').hidden = false;
+  async function soltarPantalla() { if (wake) { try { await wake.release(); } catch (e) {} wake = null; } $('b-pantalla').textContent = 'Mantener pantalla encendida'; }
+  $('b-pantalla').onclick = async () => {
+    if (wake) return soltarPantalla();
+    try {
+      wake = await navigator.wakeLock.request('screen');
+      wake.addEventListener('release', () => { wake = null; $('b-pantalla').textContent = 'Mantener pantalla encendida'; });
+      $('b-pantalla').textContent = '✓ Pantalla encendida (tocar para quitar)';
+    } catch (e) { aviso('Este móvil no lo permite'); }
+  };
+
+  let tAviso;
+  function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 1800); }
+
+  pintarLista();
+  ruta();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
