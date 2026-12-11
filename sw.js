@@ -1,6 +1,6 @@
 // Funciona sin conexión: la página y los datos se actualizan cuando hay red;
 // las fotos que ya se han visto se guardan en el móvil.
-const CACHE = 'recetas-v3';
+const CACHE = 'recetas-v4';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'datos.js', 'manifest.webmanifest', 'icono-192.png'])));
   self.skipWaiting();
